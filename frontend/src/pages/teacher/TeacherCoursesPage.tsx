@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { BookOpen, Copy, Pencil, Plus, Trash2, Users } from 'lucide-react';
+import { BookOpen, Copy, Pencil, Plus, Trash2 } from 'lucide-react';
 import api from '../../services/api';
-import { Category, Course } from '../../types';
+import { Course } from '../../types';
 import { useToast } from '../../context/ToastContext';
 import { Modal } from '../../components/ui/Modal';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
@@ -13,7 +13,6 @@ export const TeacherCoursesPage: React.FC = () => {
   const { showToast } = useToast();
   const [searchParams] = useSearchParams();
   const [courses, setCourses] = useState<Course[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -23,16 +22,14 @@ export const TeacherCoursesPage: React.FC = () => {
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-  const [categoryId, setCategoryId] = useState('');
+  const [categoryName, setCategoryName] = useState('');
   const [thumbnail, setThumbnail] = useState<File | null>(null);
 
   const load = () => {
     setLoading(true);
-    Promise.all([api.get('/courses'), api.get('/categories')])
-      .then(([cRes, catRes]) => {
-        setCourses(cRes.data.data || []);
-        setCategories(catRes.data.data || []);
-      })
+    api
+      .get('/courses')
+      .then((cRes) => setCourses(cRes.data.data || []))
       .finally(() => setLoading(false));
   };
 
@@ -47,7 +44,7 @@ export const TeacherCoursesPage: React.FC = () => {
     setEditing(null);
     setTitle('');
     setDescription('');
-    setCategoryId('');
+    setCategoryName('');
     setThumbnail(null);
     setModalOpen(true);
   };
@@ -56,7 +53,7 @@ export const TeacherCoursesPage: React.FC = () => {
     setEditing(c);
     setTitle(c.title);
     setDescription(c.description);
-    setCategoryId(c.category_id ? String(c.category_id) : '');
+    setCategoryName(c.category?.name || '');
     setThumbnail(null);
     setModalOpen(true);
   };
@@ -68,7 +65,7 @@ export const TeacherCoursesPage: React.FC = () => {
       const fd = new FormData();
       fd.append('title', title);
       fd.append('description', description);
-      if (categoryId) fd.append('category_id', categoryId);
+      fd.append('category_name', categoryName.trim());
       if (thumbnail) fd.append('thumbnail', thumbnail);
 
       if (editing) {
@@ -185,12 +182,13 @@ export const TeacherCoursesPage: React.FC = () => {
           </div>
           <div>
             <label className="mb-1 block text-sm font-semibold">Kategori</label>
-            <select value={categoryId} onChange={(e) => setCategoryId(e.target.value)} className="input-field">
-              <option value="">Pilih Kategori</option>
-              {categories.map((cat) => (
-                <option key={cat.id} value={cat.id}>{cat.name}</option>
-              ))}
-            </select>
+            <input
+              type="text"
+              value={categoryName}
+              onChange={(e) => setCategoryName(e.target.value)}
+              className="input-field"
+              placeholder="Misalnya: UI/UX"
+            />
           </div>
           <div>
             <label className="mb-1 block text-sm font-semibold">Deskripsi Kelas</label>
