@@ -1,6 +1,6 @@
 ﻿import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Eye, EyeOff, GraduationCap } from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 
@@ -46,7 +46,11 @@ export const RegisterPage: React.FC = () => {
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
           <Link to="/" className="inline-flex items-center gap-2.5">
-            <img src="/logo.png" alt="Logo EduClass" className="h-11 w-11 rounded-2xl object-contain" />
+            <img
+              src="/logo.png"
+              alt="Logo EduClass"
+              className="h-11 w-11 rounded-2xl object-contain"
+            />
             <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
               Edu<span className="text-indigo-600">Class</span>
             </span>
@@ -71,7 +75,7 @@ export const RegisterPage: React.FC = () => {
                 required
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
-                placeholder="Andi Pratama"
+                placeholder="Masukkan nama lengkap"
                 className="input-field"
               />
             </div>
@@ -83,7 +87,7 @@ export const RegisterPage: React.FC = () => {
                 required
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
-                placeholder="andi@eduflow.id"
+                placeholder="nama@educlass.id"
                 className="input-field"
               />
             </div>
@@ -109,7 +113,7 @@ export const RegisterPage: React.FC = () => {
                   minLength={8}
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
-                  placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                  placeholder="Masukkan password"
                   className="input-field pr-10"
                 />
                 <button
@@ -132,7 +136,7 @@ export const RegisterPage: React.FC = () => {
                   minLength={8}
                   value={form.password_confirmation}
                   onChange={(e) => setForm({ ...form, password_confirmation: e.target.value })}
-                  placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                  placeholder="Ulangi password"
                   className="input-field pr-10"
                 />
                 <button
