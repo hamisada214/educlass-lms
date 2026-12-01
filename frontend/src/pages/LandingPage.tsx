@@ -5,7 +5,6 @@ import {
   BookOpen,
   ClipboardCheck,
   FileText,
-  LayoutDashboard,
   Moon,
   ShieldCheck,
   Sun,
@@ -95,15 +94,10 @@ export const LandingPage: React.FC = () => {
               {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
             </button>
             {user ? (
-              <div className="flex items-center gap-2.5">
-                <span className="hidden text-xs font-semibold text-slate-600 dark:text-slate-300 sm:inline">
-                  Halo, {user.name}
-                </span>
-                <Link to={getDashboardPath(user.role)} className="btn-primary">
-                  <LayoutDashboard className="h-4 w-4" />
-                  Ke Dashboard
-                </Link>
-              </div>
+              <Link to={getDashboardPath(user.role)} className="btn-primary">
+                Ke Dashboard
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             ) : (
               <>
                 <Link to="/login" className="btn-secondary">
@@ -134,22 +128,17 @@ export const LandingPage: React.FC = () => {
               responsif, dan fokus pada kemudahan proses belajar mengajar.
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-              {user ? (
-                <Link to={getDashboardPath(user.role)} className="btn-primary px-6 py-3 text-base">
-                  <LayoutDashboard className="h-5 w-5" />
-                  Kembali ke Dashboard
-                  <ArrowRight className="h-5 w-5" />
+              <Link
+                to={user ? getDashboardPath(user.role) : '/register'}
+                className="btn-primary px-6 py-3 text-base"
+              >
+                Mulai Belajar Sekarang
+                <ArrowRight className="h-5 w-5" />
+              </Link>
+              {!user && (
+                <Link to="/login" className="btn-secondary px-6 py-3 text-base">
+                  Masuk ke Akun
                 </Link>
-              ) : (
-                <>
-                  <Link to="/register" className="btn-primary px-6 py-3 text-base">
-                    Mulai Belajar Sekarang
-                    <ArrowRight className="h-5 w-5" />
-                  </Link>
-                  <Link to="/login" className="btn-secondary px-6 py-3 text-base">
-                    Masuk ke Akun
-                  </Link>
-                </>
               )}
             </div>
 
