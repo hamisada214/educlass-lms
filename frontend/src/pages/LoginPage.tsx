@@ -1,6 +1,6 @@
-﻿import { Eye, EyeOff, GraduationCap, Lock, Mail } from 'lucide-react';
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { Eye, EyeOff, Lock, Mail } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import { Modal } from '../components/ui/Modal';
@@ -61,7 +61,11 @@ export const LoginPage: React.FC = () => {
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
           <Link to="/" className="inline-flex items-center gap-2.5">
-            <img src="/logo.png" alt="Logo EduClass" className="h-11 w-11 rounded-2xl object-contain" />
+            <img
+              src="/logo.png"
+              alt="Logo EduClass"
+              className="h-11 w-11 rounded-2xl object-contain"
+            />
             <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
               Edu<span className="text-indigo-600">Class</span>
             </span>
@@ -90,30 +94,35 @@ export const LoginPage: React.FC = () => {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="nama@eduflow.id"
+                  placeholder="nama@email.com"
                   className="input-field pl-10"
                 />
               </div>
             </div>
 
-            <div className="relative">
-              <Lock className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
-                  <input
-                    type={showPassword ? 'text' : 'password'}
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
-                    className="input-field pl-10 pr-10"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((prev) => !prev)}
-                    aria-label={showPassword ? 'Sembunyikan password' : 'Lihat password'}
-                    className="absolute right-3 top-2.5 rounded-lg p-1 text-slate-400 transition hover:text-slate-600 dark:hover:text-slate-200"
-                  >
+            <div>
+              <label className="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-300">
+                Password
+              </label>
+              <div className="relative">
+                <Lock className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-slate-400" />
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Masukkan password"
+                  className="input-field pl-10 pr-10"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Sembunyikan password' : 'Lihat password'}
+                  className="absolute right-3 top-2.5 rounded-lg p-1 text-slate-400 transition hover:text-slate-600 dark:hover:text-slate-200"
+                >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-              </button>
+                </button>
+              </div>
             </div>
 
             <div className="flex items-center justify-between text-sm">
@@ -147,14 +156,6 @@ export const LoginPage: React.FC = () => {
             </Link>
           </p>
         </div>
-
-        {/* Demo credentials helper */}
-        <div className="mt-5 rounded-xl border border-slate-200 bg-white/80 p-4 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-400">
-          <p className="font-bold text-slate-800 dark:text-slate-200 mb-1">Akun Demo (setelah db:seed):</p>
-          <p>Admin: admin@eduflow.id / password123</p>
-          <p>Pengajar: budi@eduflow.id / password123</p>
-          <p>Siswa: andi@eduflow.id / password123</p>
-        </div>
       </div>
 
       <Modal open={forgotOpen} onClose={() => setForgotOpen(false)} title="Reset Password" maxWidth="max-w-md">
@@ -167,7 +168,7 @@ export const LoginPage: React.FC = () => {
             required
             value={forgotEmail}
             onChange={(e) => setForgotEmail(e.target.value)}
-            placeholder="nama@eduflow.id"
+            placeholder="nama@email.com"
             className="input-field"
           />
           <div className="flex justify-end gap-3">
@@ -183,4 +184,3 @@ export const LoginPage: React.FC = () => {
     </div>
   );
 };
-
