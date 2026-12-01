@@ -3,10 +3,9 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
-  CheckCircle2,
   ClipboardCheck,
   FileText,
-  GraduationCap,
+  LayoutDashboard,
   Moon,
   ShieldCheck,
   Sun,
@@ -63,12 +62,16 @@ export const LandingPage: React.FC = () => {
       {/* Navbar */}
       <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/85">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link to="/" className="inline-flex items-center gap-2.5">
-           <img
+          <Link
+            to="/"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="flex items-center gap-2.5"
+          >
+            <img
               src="/logo.png"
-              alt="Logo"
-              className="h-11 w-11 rounded-2xl object-contain"
-  /          >
+              alt="Logo EduClass"
+              className="h-9 w-9 rounded-xl object-contain"
+            />
             <span className="text-xl font-extrabold tracking-tight">
               Edu<span className="text-indigo-600 dark:text-indigo-400">Class</span>
             </span>
@@ -86,15 +89,21 @@ export const LandingPage: React.FC = () => {
           <div className="flex items-center gap-3">
             <button
               onClick={toggleTheme}
+              title="Ubah Tema"
               className="rounded-xl border border-slate-200 p-2 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
             >
               {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
             </button>
             {user ? (
-              <Link to={getDashboardPath(user.role)} className="btn-primary">
-                Ke Dashboard
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              <div className="flex items-center gap-2.5">
+                <span className="hidden text-xs font-semibold text-slate-600 dark:text-slate-300 sm:inline">
+                  Halo, {user.name}
+                </span>
+                <Link to={getDashboardPath(user.role)} className="btn-primary">
+                  <LayoutDashboard className="h-4 w-4" />
+                  Ke Dashboard
+                </Link>
+              </div>
             ) : (
               <>
                 <Link to="/login" className="btn-secondary">
@@ -125,13 +134,23 @@ export const LandingPage: React.FC = () => {
               responsif, dan fokus pada kemudahan proses belajar mengajar.
             </p>
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-              <Link to="/register" className="btn-primary px-6 py-3 text-base">
-                Mulai Belajar Sekarang
-                <ArrowRight className="h-5 w-5" />
-              </Link>
-              <Link to="/login" className="btn-secondary px-6 py-3 text-base">
-                Masuk ke Akun
-              </Link>
+              {user ? (
+                <Link to={getDashboardPath(user.role)} className="btn-primary px-6 py-3 text-base">
+                  <LayoutDashboard className="h-5 w-5" />
+                  Kembali ke Dashboard
+                  <ArrowRight className="h-5 w-5" />
+                </Link>
+              ) : (
+                <>
+                  <Link to="/register" className="btn-primary px-6 py-3 text-base">
+                    Mulai Belajar Sekarang
+                    <ArrowRight className="h-5 w-5" />
+                  </Link>
+                  <Link to="/login" className="btn-secondary px-6 py-3 text-base">
+                    Masuk ke Akun
+                  </Link>
+                </>
+              )}
             </div>
 
             {/* Platform Stats */}
@@ -199,9 +218,15 @@ export const LandingPage: React.FC = () => {
                 Masuk sebagai siswa dan gunakan kode kelas untuk mulai mengikuti pembelajaran.
               </p>
             </div>
-            <Link to="/register" className="btn-secondary">
-              Daftar sebagai Siswa
-            </Link>
+            {user ? (
+              <Link to={getDashboardPath(user.role)} className="btn-secondary">
+                Buka Dashboard Saya
+              </Link>
+            ) : (
+              <Link to="/register" className="btn-secondary">
+                Daftar sebagai Siswa
+              </Link>
+            )}
           </div>
 
           {loading ? (
@@ -212,7 +237,7 @@ export const LandingPage: React.FC = () => {
             </div>
           ) : courses.length === 0 ? (
             <div className="mt-10 rounded-2xl border border-dashed border-slate-300 p-10 text-center text-slate-500 dark:border-slate-700">
-              Belum ada kelas yang dipublikasikan. Jalankan seeder backend atau buat kelas melalui akun Pengajar.
+              Belum ada kelas yang dipublikasikan.
             </div>
           ) : (
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -264,16 +289,19 @@ export const LandingPage: React.FC = () => {
       {/* Footer */}
       <footer className="border-t border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2">
+          <Link
+            to="/"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="flex items-center gap-2"
+          >
             <img src="/logo.png" alt="Logo EduClass" className="h-6 w-6 rounded-md object-contain" />
             <span className="font-bold text-slate-900 dark:text-white">EduClass</span>
-          </div>
+          </Link>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Â© {new Date().getFullYear()} EduClass Learning Management System. Built with React, TypeScript & Laravel.
+            © {new Date().getFullYear()} EduClass Learning Management System.
           </p>
         </div>
       </footer>
     </div>
   );
 };
-
